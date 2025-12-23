@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-outfit);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+}
+
+:root {
+  /* Pastel & Warm Palette */
+  --background: #fdfbf7;
+  /* Warm Off-White */
+  --foreground: #1a1a1a;
+  /* Darker Charcoal for better contrast */
+
+  --primary: #ff9f87;
+  /* Soft Coral */
+  --primary-foreground: #ffffff;
+
+  --secondary: #a3d9ff;
+  /* Sky Blue */
+  --secondary-foreground: #1e3a8a;
+
+  --accent: #b8e0c9;
+  /* Sage Green */
+  --accent-foreground: #14532d;
+
+  --muted: #f3f4f6;
+  --muted-foreground: #4b5563;
+  /* Darker gray for readability */
+
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+
+  --radius: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark Mode Pastel Adaptation */
+    --background: #1a1918;
+    --foreground: #fdfbf7;
+
+    --primary: #ffb4a1;
+    --primary-foreground: #2d2a26;
+
+    --secondary: #7cc4f7;
+    --secondary-foreground: #0f172a;
+
+    --accent: #95d5b2;
+    --accent-foreground: #022c22;
+
+    --muted: #2d2a26;
+    --muted-foreground: #a1a1aa;
+
+    --card: #242220;
+    --card-foreground: #fdfbf7;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.dark .glass-panel {
+  background: rgba(36, 34, 32, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
