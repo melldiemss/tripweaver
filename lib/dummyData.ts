@@ -44,6 +44,14 @@ const countryData: Record<string, any> = {
         cafes: ["Sant'Eustachio Il Caffè", "Antico Caffè Greco", "Tazza D'Oro", "Faro - Luminaries of Coffee"],
         culture: ["Borghese Gallery", "Roman Forum", "Trastevere Stroll", "Capitoline Museums"],
         nightlife: ["Jerry Thomas Speakeasy", "Scholars Lounge", "Ice Club", "Bar del Fico"]
+    },
+    "Turkey": {
+        landmarks: ["Hagia Sophia", "Blue Mosque", "Topkapi Palace", "Galata Tower", "Basilica Cistern", "Grand Bazaar"],
+        lunch: ["Hafiz Mustafa 1864", "Tarihi Sultanahmet Koftecisi", "Durumzade", "Ciya Sofrasi", "Zubeyir Ocakbasi"],
+        dinner: ["Mikla", "Sunset Grill & Bar", "Ulus 29", "Nusr-Et Steakhouse", "Balikci Sabahattin"],
+        cafes: ["Mandabatmaz", "Brew Coffeeworks", "Mado", "Corlulu Ali Pasa Medresesi", "Kurukahveci Mehmet Efendi"],
+        culture: ["Istanbul Modern", "Pera Museum", "Galata Whirling Dervish Hall", "Museum of Innocence"],
+        nightlife: ["Reina", "Sortie", "360 Istanbul", "Anjelique", "Babylon Bomonti", "Nardis Jazz Club"]
     }
 };
 
@@ -181,8 +189,8 @@ export function generateItinerary(country: string, interests: string[] = []): Da
         title: "Movie Location Visit",
         description: "Visit the filming location of a famous scene.",
         type: "movie",
-        location: country === "Georgia" ? "Fabrika" : "Local Cinema",
-        meta: { movieTitle: country === "Georgia" ? "Fast & Furious 9" : "Local Film" },
+        location: country === "Georgia" ? "Fabrika" : country === "Turkey" ? "Grand Bazaar" : "Local Cinema",
+        meta: { movieTitle: country === "Georgia" ? "Fast & Furious 9" : country === "Turkey" ? "Skyfall" : "Local Film" },
         tags: ["Movie Location"]
     });
 

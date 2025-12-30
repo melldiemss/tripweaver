@@ -9,15 +9,26 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const countries = [
+    { value: "turkey", label: "Turkey", flag: "🇹🇷" },
     { value: "japan", label: "Japan", flag: "🇯🇵" },
     { value: "italy", label: "Italy", flag: "🇮🇹" },
     { value: "france", label: "France", flag: "🇫🇷" },
     { value: "spain", label: "Spain", flag: "🇪🇸" },
+    { value: "georgia", label: "Georgia", flag: "🇬🇪" },
+    { value: "germany", label: "Germany", flag: "🇩🇪" },
+    { value: "usa", label: "United States", flag: "🇺🇸" },
+    { value: "uk", label: "United Kingdom", flag: "🇬🇧" },
     { value: "greece", label: "Greece", flag: "🇬🇷" },
     { value: "thailand", label: "Thailand", flag: "🇹🇭" },
     { value: "brazil", label: "Brazil", flag: "🇧🇷" },
-    { value: "georgia", label: "Georgia", flag: "🇬🇪" },
     { value: "australia", label: "Australia", flag: "🇦🇺" },
+    { value: "canada", label: "Canada", flag: "🇨🇦" },
+    { value: "switzerland", label: "Switzerland", flag: "🇨🇭" },
+    { value: "mexico", label: "Mexico", flag: "🇲🇽" },
+    { value: "portugal", label: "Portugal", flag: "🇵🇹" },
+    { value: "dubai", label: "UAE", flag: "🇦🇪" },
+    { value: "croatia", label: "Croatia", flag: "🇭🇷" },
+    { value: "netherlands", label: "Netherlands", flag: "🇳🇱" },
 ];
 
 export function CountryPicker({ onSelect }: { onSelect: (value: string) => void }) {
