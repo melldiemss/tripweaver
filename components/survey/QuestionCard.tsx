@@ -42,13 +42,34 @@ export function QuestionCard({ data, selected, onSelect }: QuestionCardProps) {
                             className={cn(
                                 "p-4 flex items-center gap-4 cursor-pointer transition-all hover:scale-[1.02] border-2 relative overflow-hidden",
                                 isSelected(option.value)
-                                    ? "border-primary bg-primary/20 shadow-lg ring-1 ring-primary text-primary-foreground font-semibold"
+                                    ? "border-primary bg-primary !text-black shadow-lg ring-1 ring-primary font-bold"
                                     : "border-transparent bg-card hover:border-primary/20"
                             )}
+                            style={{
+                                backgroundColor: isSelected(option.value) ? "var(--primary)" : undefined,
+                                color: isSelected(option.value) ? "#000000" : undefined
+                            }}
                             onClick={() => onSelect(option.value)}
                         >
-                            <span className="text-3xl">{option.icon}</span>
-                            <span className="text-lg font-medium">{option.label}</span>
+                            <span
+                                className="text-3xl"
+                                style={{
+                                    color: isSelected(option.value)
+                                        ? "#f28080ff"
+                                        : undefined
+                                }}
+                            >
+                                {option.icon}
+                            </span>
+
+                            <span
+                                className={cn(
+                                    "text-lg font-medium",
+                                    isSelected(option.value) && "text-black"
+                                )}
+                            >
+                                {option.label}
+                            </span>
                         </Card>
                     </motion.div>
                 ))}

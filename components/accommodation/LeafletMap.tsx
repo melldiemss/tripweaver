@@ -43,7 +43,7 @@ function MapUpdater({ center }: { center: [number, number] | null }) {
     return null;
 }
 
-export default function LeafletMap({ onConfirm }: { onConfirm: (location: string) => void }) {
+export default function LeafletMap({ onConfirm }: { onConfirm: (location: { name: string, lat: number, lng: number }) => void }) {
     const [position, setPosition] = useState<L.LatLng | null>(null);
     const [locationName, setLocationName] = useState("");
     const [searchQuery, setSearchQuery] = useState("");
@@ -133,7 +133,7 @@ export default function LeafletMap({ onConfirm }: { onConfirm: (location: string
                 <Button
                     size="lg"
                     onClick={() => {
-                        if (position) onConfirm(locationName || "Selected Location");
+                        if (position) onConfirm({ name: locationName || "Selected Location", lat: position.lat, lng: position.lng });
                     }}
                     disabled={!position}
                     className="shadow-2xl rounded-full px-8 h-14 text-lg font-semibold transition-all hover:scale-105 hover:shadow-primary/25"

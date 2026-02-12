@@ -64,6 +64,19 @@ export function CountryPicker({ onSelect }: { onSelect: (value: string) => void 
                         exit={{ opacity: 0, y: 10 }}
                         className="absolute z-10 w-full mt-2 bg-white dark:bg-card rounded-2xl shadow-xl border border-primary/10 dark:border-primary/20 overflow-hidden"
                     >
+                        {/* Always allow selecting the typed text */}
+                        <div
+                            className="flex items-center gap-3 p-3 hover:bg-secondary/20 cursor-pointer transition-colors border-b border-border/50"
+                            onClick={() => {
+                                setValue(search);
+                                onSelect(search);
+                                setOpen(false);
+                            }}
+                        >
+                            <span className="text-2xl">🌍</span>
+                            <span className="font-medium text-lg">Travel to "{search}"</span>
+                        </div>
+
                         {filtered.slice(0, 5).map((country) => (
                             <div
                                 key={country.value}
@@ -79,7 +92,6 @@ export function CountryPicker({ onSelect }: { onSelect: (value: string) => void 
                                 <span className="font-medium text-lg">{country.label}</span>
                             </div>
                         ))}
-                        {filtered.length === 0 && <div className="p-4 text-center text-muted-foreground">No matches found</div>}
                     </motion.div>
                 )}
             </AnimatePresence>

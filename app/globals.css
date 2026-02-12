@@ -25,22 +25,22 @@
 
 :root {
   /* Pastel & Warm Palette */
-  --background: #fdfbf7;
-  /* Warm Off-White */
+  --background: #f9d1da;
+  /* Sky Blue Tint - Bright and Airy */
   --foreground: #1a1a1a;
   /* Darker Charcoal for better contrast */
 
-  --primary: #ff9f87;
-  /* Soft Coral */
+  --primary: #ff6b6b;
+  /* Vibrant Coral - Energetic and Eye-catching */
   --primary-foreground: #ffffff;
 
-  --secondary: #a3d9ff;
-  /* Sky Blue */
-  --secondary-foreground: #1e3a8a;
+  --secondary: #4ecdc4;
+  /* Turquoise - Fresh and Tropical */
+  --secondary-foreground: #ffffff;
 
-  --accent: #b8e0c9;
-  /* Sage Green */
-  --accent-foreground: #14532d;
+  --accent: #ffe66d;
+  /* Sunny Yellow - Bright and Optimistic */
+  --accent-foreground: #1a1a1a;
 
   --muted: #f3f4f6;
   --muted-foreground: #4b5563;
@@ -99,4 +99,22 @@ h6 {
 .dark .glass-panel {
   background: rgba(36, 34, 32, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Prevent awkward breaks inside cards */
+  .break-inside-avoid {
+    break-inside: avoid;
+  }
 }

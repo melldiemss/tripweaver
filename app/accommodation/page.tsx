@@ -23,11 +23,11 @@ export default function AccommodationPage() {
     const setLocation = useTripStore((state) => state.setLocation);
     const country = useTripStore((state) => state.country); // Get country from store
 
-    const handleConfirm = (location: string) => {
+    const handleConfirm = (data: { name: string, lat: number, lng: number }) => {
         setLocation({
-            address: location,
-            lat: 0, // Mock
-            lng: 0
+            address: data.name,
+            lat: data.lat,
+            lng: data.lng
         });
 
         // Transition to Survey
