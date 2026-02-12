@@ -15,6 +15,7 @@ export default function PlanPage() {
     const country = useTripStore((state) => state.country);
     const survey = useTripStore((state) => state.survey);
     const savedLocation = useTripStore((state) => state.location);
+    const dates = useTripStore((state) => state.dates);
 
     // State
     // Initialize from store if available to skip local input
@@ -33,7 +34,13 @@ export default function PlanPage() {
             if (country && survey && stayLocation && !itinerary) {
                 setLoading(true);
                 try {
-                    const data = await generateLiveItinerary(country, survey.preferences, { lat: stayLocation.lat, lon: stayLocation.lon });
+                    const data = await generateLiveItinerary(
+                        country,
+                        survey.preferences,
+                        { lat: stayLocation.lat, lon: stayLocation.lon },
+                        dates.start || undefined,
+                        dates.end || undefined
+                    );
                     setItinerary(data);
                 } catch (err) {
                     console.error("Failed to generate itinerary", err);
@@ -61,7 +68,13 @@ export default function PlanPage() {
         // Mock a generic center if skipped, or just pass null to let generator handle city-wide
         setGenerationStarted(true);
         setLoading(true); // Manually trigger load state for city-wide fallback
-        generateLiveItinerary(country!, survey!.preferences)
+        generateLiveItinerary(
+            country!,
+            survey!.preferences,
+            undefined,
+            dates.start || undefined,
+            dates.end || undefined
+        )
             .then(data => { setItinerary(data); setLoading(false); });
     };
 

@@ -54,7 +54,9 @@ function inferCuisineDetails(cuisine: string | null | undefined) {
 export async function generateLiveItinerary(
     location: string,
     interests: string[] = [],
-    stayCoords?: { lat: string; lon: string }
+    stayCoords?: { lat: string; lon: string },
+    startDate?: Date,
+    endDate?: Date
 ): Promise<DayPlan[]> {
     console.log(`Generating live itinerary for: ${location}, Stay: ${stayCoords ? 'Provided' : 'None'}`);
 
@@ -91,7 +93,12 @@ export async function generateLiveItinerary(
         return item;
     };
 
-    const days = 3;
+    // Calculate number of days between start and end dates
+    const days = startDate && endDate
+        ? Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1
+        : 3; // Fallback to 3 days if dates not provided
+
+    console.log(`Generating ${days} days of itinerary from ${startDate?.toDateString()} to ${endDate?.toDateString()}`);
     const itinerary: DayPlan[] = [];
 
     for (let i = 1; i <= days; i++) {
@@ -174,7 +181,20 @@ export async function generateLiveItinerary(
             });
         }
 
-        itinerary.push({ day: i, date: `Day ${i}`, activities });
+        // Calculate the actual date for this day
+        let formattedDate = `Day ${i}`;
+        if (startDate) {
+            const currentDate = new Date(startDate);
+            currentDate.setDate(currentDate.getDate() + (i - 1));
+            formattedDate = currentDate.toLocaleDateString('en-US', {
+                weekday: 'short',
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+            });
+        }
+
+        itinerary.push({ day: i, date: formattedDate, activities });
     }
 
     return itinerary;
